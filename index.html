@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLearn - Gamified Environmental Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2E7D32;
+            --accent-color: #8BC34A;
+            --light-color: #E8F5E9;
+            --dark-color: #1B5E20;
+            --water-color: #81D4FA;
+            --earth-color: #A1887F;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo::before {
+            content: "🌍";
+            font-size: 2rem;
+        }
+        
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--secondary-color);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .points {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Hero section */
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Quiz section */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+        
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .quiz-progress {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .question {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .option {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-color);
+            background-color: var(--light-color);
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: var(--light-color);
+        }
+        
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+        
+        /* Activities section */
+        .activities {
+            background-color: var(--light-color);
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .activity-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .activity-header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .activity-content {
+            padding: 1.5rem;
+        }
+        
+        .activity-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        /* Rewards section */
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .reward-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .reward-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .reward-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .reward-card:hover .reward-img img {
+            transform: scale(1.05);
+        }
+        
+        .reward-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .reward-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .reward-points {
+            display: inline-block;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        /* Leaderboard */
+        .leaderboard {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .leaderboard-header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            width: 50px;
+        }
+        
+        .user {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <span>EcoHeroes</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="active">Home</a>
+                    <a href="project.html">Quizzes</a>
+                    <a href="#activities">Activities</a>
+                    <a href="#rewards">Rewards</a>
+                    <a href="#leaderboard">Leaderboard</a>
+                </div>
+                <div class="user-info">
+                    <div class="points">
+                        <span>🍃</span>
+                        <span id="user-points">250</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Learn, Act, and Earn for our Planet</h1>
+                <p>Take quizzes, complete eco-friendly activities, and earn points to redeem exciting rewards while making a real difference for our environment.</p>
+                <div>
+                    <a href="#quiz" class="btn">Start Learning</a>
+                    <a href="#activities" class="btn" style="background-color: transparent; border: 2px solid white; margin-left: 10px;">Log Activities</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz">
+        <div class="container">
+            <div class="section-header">
+                <h2>Test Your Environmental Knowledge</h2>
+                <p>Take quizzes on various environmental topics to earn points and expand your knowledge</p>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3 id="quiz-title">Climate Change Basics</h3>
+                </div>
+                <div class="quiz-progress">
+                    <div class="progress-bar" id="quiz-progress" style="width: 20%"></div>
+                </div>
+                <div id="question-container">
+                    <div class="question" id="question-text">
+                        What is the main greenhouse gas contributing to climate change?
+                    </div>
+                    <div class="options" id="options-container">
+                        <div class="option">Oxygen</div>
+                        <div class="option">Nitrogen</div>
+                        <div class="option selected">Carbon Dioxide</div>
+                        <div class="option">Hydrogen</div>
+                    </div>
+                </div>
+                <div class="quiz-footer">
+                    <button class="btn" style="background-color: #ccc;">Previous</button>
+                    <button class="btn">Next Question</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="activities" id="activities">
+        <div class="container">
+            <div class="section-header">
+                <h2>Environmental Activities</h2>
+                <p>Complete these eco-friendly activities to earn points and make a real difference</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-header">
+                        Plant a Tree
+                    </div>
+                    <div class="activity-content">
+                        <p>Plant a tree in your community and help combat climate change while creating habitat for wildlife.</p>
+                        <p><strong>Points:</strong> 100 per tree</p>
+                        <div class="activity-progress">
+                            <div>Your trees planted: <span id="trees-planted">2</span></div>
+                        </div>
+                        <button class="btn" style="margin-top: 15px;">Log Activity</button>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-header">
+                        Waste Segregation
+                    </div>
+                    <div class="activity-content">
+                        <p>Properly segregate your waste into recyclables, compostables, and landfill items for one week.</p>
+                        <p><strong>Points:</strong> 50 per week</p>
+                        <div class="activity-progress">
+                            <div>Weeks completed: <span id="waste-weeks">3</span></div>
+                        </div>
+                        <button class="btn" style="margin-top: 15px;">Log Activity</button>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-header">
+                        Beach/Park Cleanup
+                    </div>
+                    <div class="activity-content">
+                        <p>Participate in or organize a cleanup event at a local beach, park, or natural area.</p>
+                        <p><strong>Points:</strong> 75 per event</p>
+                        <div class="activity-progress">
+                            <div>Cleanups joined: <span id="cleanups">1</span></div>
+                        </div>
+                        <button class="btn" style="margin-top: 15px;">Log Activity</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards Section -->
+    <section id="rewards">
+        <div class="container">
+            <div class="section-header">
+                <h2>Redeem Your Points</h2>
+                <p>Use the points you've earned to claim these exciting eco-friendly rewards</p>
+            </div>
+            <div class="rewards-grid">
+                <div class="reward-card">
+                    <div class="reward-img">
+                        <img src="Unknown-2.jpg" alt="Zoo Tickets" >
+                    </div>
+                    <div class="reward-content">
+                        <h3 class="reward-title">Zoo Ticket</h3>
+                        <span class="reward-points">500 points</span>
+                        <p>Get a free ticket to your local zoo and learn about conservation efforts while enjoying wildlife.</p>
+                        <button class="btn" style="margin-top: 15px;">Redeem Reward</button>
+                    </div>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-img">
+                        <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Educational Subscription">
+                    </div>
+                    <div class="reward-content">
+                        <h3 class="reward-title">Educational Subscription</h3>
+                        <span class="reward-points">750 points</span>
+                        <p>One-month subscription to a premium environmental education platform with courses and documentaries.</p>
+                        <button class="btn" style="margin-top: 15px;">Redeem Reward</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section id="leaderboard">
+        <div class="container">
+            <div class="section-header">
+                <h2>Eco Champions Leaderboard</h2>
+                <p>See who's making the biggest impact and get inspired to climb the ranks</p>
+            </div>
+            <div class="leaderboard">
+                <div class="leaderboard-header">
+                    Top Environmental Champions
+                </div>
+                <div id="leaderboard-container">
+                    <div class="leaderboard-item">
+                        <div class="rank">1</div>
+                        <div class="user">
+                            <div class="user-avatar">E</div>
+                            <div>EcoWarrior</div>
+                        </div>
+                        <div>1250 points</div>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="rank">2</div>
+                        <div class="user">
+                            <div class="user-avatar">G</div>
+                            <div>GreenThumb</div>
+                        </div>
+                        <div>980 points</div>
+                    </div>
+                    <div class="leaderboard-item" style="background-color: rgba(76, 175, 80, 0.1); font-weight: bold;">
+                        <div class="rank">9</div>
+                        <div class="user">
+                            <div class="user-avatar">Y</div>
+                            <div>You</div>
+                        </div>
+                        <div>250 points</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activity Log Modal -->
+    <div class="modal" id="activity-modal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <h3>Log Activity: Plant a Tree</h3>
+                <button style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <form id="activity-form">
+                <div class="form-group">
+                    <label for="activity-date">Date Completed</label>
+                    <input type="date" id="activity-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="activity-description">Brief Description</label>
+                    <textarea id="activity-description" class="form-control" rows="3" placeholder="Describe what you did..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Proof of Activity (optional)</label>
+                    <p>Upload a photo as evidence of your activity</p>
+                    <input type="file" accept="image/*">
+                </div>
+                <button type="submit" class="btn">Submit Activity</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+<script src="eco-points.js"></script>
+    <script>
+        // Quiz Data
+        const quizzes = [
+            {
+                id: 1,
+                title: "Climate Change Basics",
+                questions: [
+                    {
+                        question: "What is the main greenhouse gas contributing to climate change?",
+                        options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+                        correctIndex: 2
+                    },
+                    {
+                        question: "Which of the following is NOT a consequence of global warming?",
+                        options: ["Rising sea levels", "Increased frequency of extreme weather events", "Ozone layer repair", "Melting ice caps"],
+                        correctIndex: 2
+                    },
+                    {
+                        question: "What is the primary human activity that releases carbon dioxide into the atmosphere?",
+                        options: ["Agriculture", "Burning fossil fuels", "Deforestation", "Waste disposal"],
+                        correctIndex: 1
+                    },
+                    {
+                        question: "Which international agreement aims to combat climate change?",
+                        options: ["Kyoto Protocol", "Montreal Protocol", "Paris Agreement", "Geneva Convention"],
+                        correctIndex: 2
+                    },
+                    {
+                        question: "What percentage of Earth's surface is covered by oceans?",
+                        options: ["50%", "60%", "70%", "80%"],
+                        correctIndex: 2
+                    }
+                ],
+                pointsPerCorrect: 20
+            }
+        ];
+
+        // Activity data
+        const activities = {
+            tree: {
+                name: "Plant a Tree",
+                points: 100,
+                description: "Plant a tree in your community",
+                countElement: "trees-planted"
+            },
+            waste: {
+                name: "Waste Segregation",
+                points: 50,
+                description: "Properly segregate waste for one week",
+                countElement: "waste-weeks"
+            },
+            cleanup: {
+                name: "Beach/Park Cleanup",
+                points: 75,
+                description: "Participate in a cleanup event",
+                countElement: "cleanups"
+            }
+        };
+
+        // User data
+        let userPoints = 250;
+        
+        // DOM Elements
+        const userPointsElement = document.getElementById('user-points');
+        const logButtons = document.querySelectorAll('.activity-card .btn');
+        const activityModal = document.getElementById('activity-modal');
+        const activityForm = document.getElementById('activity-form');
+        const redeemButtons = document.querySelectorAll('.reward-card .btn');
+        
+        // Set up event listeners
+        logButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                activityModal.style.display = 'flex';
+            });
+        });
+        
+        document.querySelector('#activity-modal button').addEventListener('click', () => {
+            activityModal.style.display = 'none';
+        });
+        
+        // For activity logging:
+activityForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Add points for the activity
+    EcoPoints.addPoints(100); // Example: add points for tree planting
+    activityModal.style.display = 'none';
+    alert('Activity logged successfully! You earned 100 points.');
+});
+
+// For redeeming rewards:
+redeemButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const rewardCard = button.closest('.reward-card');
+        const pointsElement = rewardCard.querySelector('.reward-points');
+        const pointsRequired = parseInt(pointsElement.textContent);
+        
+        if (EcoPoints.usePoints(pointsRequired)) {
+            alert('Reward redeemed successfully!');
+        } else {
+            alert(`You need ${pointsRequired - EcoPoints.getPoints()} more points to redeem this reward!`);
+        }
+    });
+});
+        
+        // Initialize any other features
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>

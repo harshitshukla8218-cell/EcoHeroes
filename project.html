@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHeroes - Learn & Save the Planet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+             --primary-color: #4CAF50;
+            --secondary-color: #2E7D32;
+            --accent-color: #8BC34A;
+            --light-color: #E8F5E9;
+            --dark-color: #1B5E20;
+            --water-color: #81D4FA;
+            --earth-color: #A1887F;
+            --success-color: #52c41a;
+            --error-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: "🌍";
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .nav-menu button:hover, .nav-menu button.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* User Stats Bar */
+        .user-stats {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Styles */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        /* Badges Display */
+        .badges-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .badge.earned {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            animation: earnBadge 0.5s;
+        }
+
+        .badge.locked {
+            background: #e0e0e0;
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        @keyframes earnBadge {
+            0% { transform: scale(0) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        .badge-icon {
+            font-size: 2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .badge-name {
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .quiz-progress {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .quiz-timer {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+        }
+
+        .answers {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .answer-btn {
+            padding: 1rem;
+            background: var(--light-color);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .answer-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .answer-btn.correct {
+            background: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .answer-btn.incorrect {
+            background: var(--error-color);
+            color: white;
+            border-color: var(--error-color);
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        /* Activities Styles */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .activity-card:hover {
+            transform: scale(1.05);
+        }
+
+        .activity-image {
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .activity-content {
+            padding: 1.5rem;
+        }
+
+        .activity-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .activity-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .activity-points {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 0.3s;
+            text-align: center;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .modal-message {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .modal-points {
+            font-size: 2rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        /* Leaderboard Styles */
+        .leaderboard {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-color);
+            transition: background 0.3s;
+        }
+
+        .leaderboard-item:hover {
+            background: var(--light-color);
+        }
+
+        .rank {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 1rem;
+            width: 40px;
+        }
+
+        .rank.gold { color: #ffd700; }
+        .rank.silver { color: #c0c0c0; }
+        .rank.bronze { color: #cd7f32; }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-name {
+            font-weight: bold;
+            margin-bottom: 0.2rem;
+        }
+
+        .player-level {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .player-points {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .dashboard-grid, .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 5px solid var(--success-color);
+        }
+
+        .notification.error {
+            border-left: 5px solid var(--error-color);
+        }
+
+        .notification-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--light-color);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">EcoHeroes</div>
+            <nav class="nav-menu">
+                <button onclick="showSection('dashboard')" class="nav-btn active">Dashboard</button>
+                <button onclick="showSection('quiz')" class="nav-btn">Quiz</button>
+                <button onclick="showSection('activities')" class="nav-btn">Activities</button>
+                <button onclick="showSection('leaderboard')" class="nav-btn">Leaderboard</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- User Stats Bar -->
+    <div class="user-stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-icon">🏆</span>
+                <div>
+                    <div class="stat-value" id="totalPoints">0</div>
+                    <div class="stat-label">Total Points</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">⭐</span>
+                <div>
+                    <div class="stat-value" id="userLevel">1</div>
+                    <div class="stat-label">Level</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🎯</span>
+                <div>
+                    <div class="stat-value" id="currentStreak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🥇</span>
+                <div>
+                    <div class="stat-value" id="badgeCount">0</div>
+                    <div class="stat-label">Badges Earned</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="dashboard-grid">
+                <!-- Progress Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <span class="card-icon">📈</span>
+                        <h2 class="card-title">Your Progress</h2>
+                    </div>
+                    <p>Level <span id="levelDisplay">1</span> Eco Warrior</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="levelProgress" style="width: 0%">
+                            <span id="progressText">0%</span>
+                        </div>
+                    </div>
+                    <p>Points to next level: <span id="pointsToNext">100</span></p>
+                </div>
+
+                <!-- Recent Achievements -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <span class="card-icon">🏅</span>
+                        <h2 class="card-title">Recent Achievements</h2>
+                    </div>
+                    <div id="recentAchievements">
+                        <p style="color: #666;">Complete activities to earn achievements!</p>
+                    </div>
+                </div>
+
+                <!-- Daily Challenge -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <span class="card-icon">🎯</span>
+                        <h2 class="card-title">Daily Challenge</h2>
+                    </div>
+                    <div id="dailyChallenge">
+                        <p style="font-weight: bold; margin-bottom: 1rem;">Save 5 Liters of Water</p>
+                        <p style="color: #666; margin-bottom: 1rem;">Take shorter showers and turn off taps when not in use.</p>
+                        <button class="btn btn-primary" onclick="completeDailyChallenge()">Complete Challenge</button>
+                    </div>
+                </div>
+
+                <!-- Badges Collection -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <span class="card-icon">🥇</span>
+                        <h2 class="card-title">Badge Collection</h2>
+                    </div>
+                    <div class="badges-container" id="badgesContainer">
+                        <!-- Badges will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div>
+                        <h2>Environmental Quiz</h2>
+                        <div class="quiz-progress">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">5</span></div>
+                    </div>
+                    <div class="quiz-timer" id="timer">00:30</div>
+                </div>
+
+                <div id="quizContent">
+                    <div class="question" id="questionText">Loading question...</div>
+                    <div class="answers" id="answersContainer">
+                        <!-- Answer options will be dynamically generated -->
+                    </div>
+                </div>
+
+                <div class="quiz-controls">
+                    <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()" style="display: none;" id="nextBtn">Next Question</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section id="activities" class="section">
+            <h2 style="color: white; margin-bottom: 1rem;">Eco Activities</h2>
+            <div class="activities-grid" id="activitiesGrid">
+                <!-- Activities will be dynamically generated -->
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboard" class="section">
+            <div class="leaderboard">
+                <h2 style="margin-bottom: 1.5rem;">Top Eco Heroes</h2>
+                <div id="leaderboardList">
+                    <!-- Leaderboard will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="rewardModal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">🎉</div>
+            <h3 class="modal-title" id="modalTitle">Congratulations!</h3>
+            <p class="modal-message" id="modalMessage">You've earned points!</p>
+            <div class="modal-points" id="modalPoints">+50 Points</div>
+            <button class="btn btn-primary" onclick="closeModal()">Awesome!</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span class="notification-icon" id="notificationIcon">✓</span>
+        <span id="notificationText">Notification</span>
+    </div>
+<!-- Add this before your existing script tag -->
+<script src="eco-points.js"></script>
+    <script>
+        // Game State
+        let gameState = {
+            points: 0,
+            level: 1,
+            streak: 0,
+            badges: [],
+            achievements: [],
+            quizScore: 0,
+            currentQuestionIndex: 0,
+            dailyChallengeCompleted: false
+        };
+
+        // Quiz Data
+        const quizQuestions = [
+            {
+                question: "What percentage of the Earth's water is freshwater?",
+                answers: ["3%", "10%", "25%", "50%"],
+                correct: 0,
+                points: 10
+            },
+            {
+                question: "Which renewable energy source is the most widely used worldwide?",
+                answers: ["Solar", "Wind", "Hydropower", "Geothermal"],
+                correct: 2,
+                points: 10
+            },
+            {
+                question: "How long does it take for a plastic bottle to decompose?",
+                answers: ["10 years", "50 years", "100 years", "450 years"],
+                correct: 3,
+                points: 15
+            },
+            {
+                question: "What is the main cause of global warming?",
+                answers: ["Deforestation", "Greenhouse gases", "Ocean pollution", "Overpopulation"],
+                correct: 1,
+                points: 10
+            },
+            {
+                question: "Which of these is NOT a renewable resource?",
+                answers: ["Wind", "Coal", "Solar", "Water"],
+                correct: 1,
+                points: 10
+            }
+        ];
+
+        // Activities Data
+        const activities = [
+            {
+                id: 1,
+                title: "Plant a Tree",
+                description: "Plant a tree in your community or garden",
+                icon: "🌳",
+                points: 50,
+                completed: false
+            },
+            {
+                id: 2,
+                title: "Recycle Challenge",
+                description: "Recycle 10 items this week",
+                icon: "♻️",
+                points: 30,
+                completed: false
+            },
+            {
+                id: 3,
+                title: "Energy Saver",
+                description: "Turn off lights and unplug devices when not in use",
+                icon: "💡",
+                points: 20,
+                completed: false
+            },
+            {
+                id: 4,
+                title: "Water Conservation",
+                description: "Save water by taking shorter showers",
+                icon: "💧",
+                points: 25,
+                completed: false
+            },
+            {
+                id: 5,
+                title: "Eco Transport",
+                description: "Use public transport or bike instead of car",
+                icon: "🚲",
+                points: 35,
+                completed: false
+            },
+            {
+                id: 6,
+                title: "Composting",
+                description: "Start composting organic waste",
+                icon: "🌱",
+                points: 40,
+                completed: false
+            }
+        ];
+
+        // Badges Data
+        const badges = [
+            { id: 1, name: "Beginner", icon: "🌱", requirement: 0, earned: false },
+            { id: 2, name: "Water Saver", icon: "💧", requirement: 50, earned: false },
+            { id: 3, name: "Tree Hugger", icon: "🌳", requirement: 100, earned: false },
+            { id: 4, name: "Recycler", icon: "♻️", requirement: 200, earned: false },
+            { id: 5, name: "Eco Warrior", icon: "🌍", requirement: 500, earned: false },
+            { id: 6, name: "Planet Hero", icon: "🦸", requirement: 1000, earned: false },
+            { id: 7, name: "Quiz Master", icon: "🧠", requirement: 0, earned: false, special: true },
+            { id: 8, name: "Streak Star", icon: "⭐", requirement: 7, earned: false, special: true }
+        ];
+
+        // Leaderboard Data
+        const leaderboardData = [
+            { name: "You", points: 0, level: 1 },
+            { name: "EcoMaster", points: 2500, level: 10 },
+            { name: "GreenThumb", points: 1800, level: 8 },
+            { name: "NatureLover", points: 1500, level: 7 },
+            { name: "ClimateHero", points: 1200, level: 6 },
+            { name: "EarthGuardian", points: 900, level: 5 }
+        ];
+
+        // Initialize the game
+        function init() {
+            loadGameState();
+            updateUI();
+            renderBadges();
+            renderActivities();
+            renderLeaderboard();
+        }
+
+        // Load game state from localStorage
+        function loadGameState() {
+            const saved = localStorage.getItem('ecoHeroesGameState');
+            if (saved) {
+                gameState = JSON.parse(saved);
+            }
+        }
+
+        // Save game state to localStorage
+        function saveGameState() {
+            localStorage.setItem('ecoHeroesGameState', JSON.stringify(gameState));
+        }
+
+        // Update UI elements
+        function updateUI() {
+            document.getElementById('totalPoints').textContent = gameState.points;
+            document.getElementById('userLevel').textContent = gameState.level;
+            document.getElementById('currentStreak').textContent = gameState.streak;
+            document.getElementById('badgeCount').textContent = gameState.badges.length;
+            document.getElementById('levelDisplay').textContent = gameState.level;
+            
+            updateLevelProgress();
+        }
+
+        // Update level progress bar
+        function updateLevelProgress() {
+            const pointsForNextLevel = gameState.level * 100;
+            const pointsInCurrentLevel = gameState.points % 100;
+            const progress = (pointsInCurrentLevel / 100) * 100;
+            
+            document.getElementById('levelProgress').style.width = progress + '%';
+            document.getElementById('progressText').textContent = Math.round(progress) + '%';
+            document.getElementById('pointsToNext').textContent = pointsForNextLevel - pointsInCurrentLevel;
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Add points and check for level up
+        function addPoints(points) {
+            gameState.points += points;
+            const oldLevel = gameState.level;
+            gameState.level = Math.floor(gameState.points / 100) + 1;
+            
+            if (gameState.level > oldLevel) {
+                showNotification('Level Up! You are now level ' + gameState.level, 'success');
+                checkBadges();
+            }
+            
+            updateUI();
+            saveGameState();
+            
+            // Update leaderboard
+            leaderboardData[0].points = gameState.points;
+            leaderboardData[0].level = gameState.level;
+            renderLeaderboard();
+        }
+
+        // Check and award badges
+        function checkBadges() {
+            badges.forEach(badge => {
+                if (!badge.earned && !badge.special) {
+                    if (gameState.points >= badge.requirement) {
+                        badge.earned = true;
+                        gameState.badges.push(badge.id);
+                        showNotification(`New Badge Earned: ${badge.name} ${badge.icon}`, 'success');
+                        addAchievement(`Earned ${badge.name} badge`);
+                    }
+                }
+            });
+            
+            renderBadges();
+            document.getElementById('badgeCount').textContent = gameState.badges.length;
+        }
+
+        // Add achievement
+        function addAchievement(text) {
+            gameState.achievements.unshift({
+                text: text,
+                date: new Date().toLocaleDateString()
+            });
+            
+            if (gameState.achievements.length > 3) {
+                gameState.achievements = gameState.achievements.slice(0, 3);
+            }
+            
+            renderAchievements();
+        }
+
+        // Render achievements
+        function renderAchievements() {
+            const container = document.getElementById('recentAchievements');
+            if (gameState.achievements.length === 0) {
+                container.innerHTML = '<p style="color: #666;">Complete activities to earn achievements!</p>';
+            } else {
+                container.innerHTML = gameState.achievements.map(achievement => `
+                    <div style="padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                        <div style="font-weight: bold;">✓ ${achievement.text}</div>
+                        <div style="font-size: 0.8rem; color: #666;">${achievement.date}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Render badges
+        function renderBadges() {
+            const container = document.getElementById('badgesContainer');
+            container.innerHTML = badges.map(badge => `
+                <div class="badge ${badge.earned || gameState.badges.includes(badge.id) ? 'earned' : 'locked'}" 
+                     title="${badge.name} - ${badge.special ? 'Special Badge' : 'Earn ' + badge.requirement + ' points'}">
+                    <div class="badge-icon">${badge.icon}</div>
+                    <div class="badge-name">${badge.name}</div>
+                </div>
+            `).join('');
+        }
+
+        // Render activities
+        function renderActivities() {
+            const container = document.getElementById('activitiesGrid');
+            container.innerHTML = activities.map(activity => `
+                <div class="activity-card" onclick="completeActivity(${activity.id})">
+                    <div class="activity-image">${activity.icon}</div>
+                    <div class="activity-content">
+                        <h3 class="activity-title">${activity.title}</h3>
+                        <p class="activity-description">${activity.description}</p>
+                        <span class="activity-points">+${activity.points} Points</span>
+                        ${activity.completed ? '<span style="margin-left: 10px;">✓ Completed</span>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Complete activity
+        function completeActivity(activityId) {
+            const activity = activities.find(a => a.id === activityId);
+            if (activity && !activity.completed) {
+                activity.completed = true;
+                addPoints(activity.points);
+                showRewardModal(activity.title, activity.points);
+                addAchievement(`Completed: ${activity.title}`);
+                renderActivities();
+            } else if (activity.completed) {
+                showNotification('Activity already completed!', 'error');
+            }
+        }
+
+        // Complete daily challenge
+        function completeDailyChallenge() {
+            if (!gameState.dailyChallengeCompleted) {
+                gameState.dailyChallengeCompleted = true;
+                gameState.streak++;
+                addPoints(25);
+                showRewardModal('Daily Challenge Completed', 25);
+                addAchievement('Completed Daily Challenge');
+                
+                document.getElementById('dailyChallenge').innerHTML = `
+                    <p style="color: var(--success-color); font-weight: bold;">✓ Challenge Completed!</p>
+                    <p style="color: #666; margin-top: 1rem;">Come back tomorrow for a new challenge!</p>
+                `;
+                
+                // Check for streak badge
+                if (gameState.streak >= 7) {
+                    const streakBadge = badges.find(b => b.name === 'Streak Star');
+                    if (streakBadge && !streakBadge.earned) {
+                        streakBadge.earned = true;
+                        gameState.badges.push(streakBadge.id);
+                        showNotification('New Badge Earned: Streak Star ⭐', 'success');
+                    }
+                }
+                
+                updateUI();
+            }
+        }
+
+        // Quiz Functions
+        let quizTimer;
+        let timeLeft = 30;
+        let quizActive = false;
+
+        function startQuiz() {
+            gameState.currentQuestionIndex = 0;
+            gameState.quizScore = 0;
+            quizActive = true;
+            displayQuestion();
+            document.querySelector('.quiz-controls button').style.display = 'none';
+        }
+
+        function displayQuestion() {
+            if (gameState.currentQuestionIndex >= quizQuestions.length) {
+                endQuiz();
+                return;
+            }
+            
+            const question = quizQuestions[gameState.currentQuestionIndex];
+            document.getElementById('currentQuestion').textContent = gameState.currentQuestionIndex + 1;
+            document.getElementById('totalQuestions').textContent = quizQuestions.length;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const answersContainer = document.getElementById('answersContainer');
+            answersContainer.innerHTML = question.answers.map((answer, index) => `
+                <button class="answer-btn" onclick="selectAnswer(${index})">${answer}</button>
+            `).join('');
+            
+            startTimer();
+        }
+
+        function selectAnswer(answerIndex) {
+            if (!quizActive) return;
+            
+            clearInterval(quizTimer);
+            const question = quizQuestions[gameState.currentQuestionIndex];
+            const buttons = document.querySelectorAll('.answer-btn');
+            
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === question.correct) {
+                    btn.classList.add('correct');
+                } else if (index === answerIndex) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            if (answerIndex === question.correct) {
+                gameState.quizScore += question.points;
+                showNotification(`Correct! +${question.points} points`, 'success');
+            } else {
+                showNotification('Incorrect! Try again next time.', 'error');
+            }
+            
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            gameState.currentQuestionIndex++;
+            document.getElementById('nextBtn').style.display = 'none';
+            displayQuestion();
+        }
+
+        function startTimer() {
+            timeLeft = 30;
+            updateTimerDisplay();
+            
+            quizTimer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    selectAnswer(-1); // Time's up, mark as incorrect
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function endQuiz() {
+            quizActive = false;
+            addPoints(gameState.quizScore);
+            showRewardModal('Quiz Completed!', gameState.quizScore);
+            
+            // Award Quiz Master badge if scored perfectly
+            if (gameState.quizScore === quizQuestions.reduce((sum, q) => sum + q.points, 0)) {
+                const quizBadge = badges.find(b => b.name === 'Quiz Master');
+                if (quizBadge && !quizBadge.earned) {
+                    quizBadge.earned = true;
+                    gameState.badges.push(quizBadge.id);
+                    showNotification('New Badge Earned: Quiz Master 🧠', 'success');
+                }
+            }
+            
+            // Reset quiz UI
+            document.getElementById('quizContent').innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <h2>Quiz Completed!</h2>
+                    <p style="font-size: 2rem; margin: 1rem 0;">Score: ${gameState.quizScore} points</p>
+                    <button class="btn btn-primary" onclick="startQuiz()">Play Again</button>
+                </div>
+            `;
+        }
+
+        // Render leaderboard
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboardList');
+            const sortedLeaderboard = [...leaderboardData].sort((a, b) => b.points - a.points);
+            
+            container.innerHTML = sortedLeaderboard.map((player, index) => {
+                let rankClass = '';
+                let rankIcon = index + 1;
+                if (index === 0) { rankClass = 'gold'; rankIcon = '🥇'; }
+                else if (index === 1) { rankClass = 'silver'; rankIcon = '🥈'; }
+                else if (index === 2) { rankClass = 'bronze'; rankIcon = '🥉'; }
+                
+                return `
+                    <div class="leaderboard-item ${player.name === 'You' ? 'active' : ''}">
+                        <div class="rank ${rankClass}">${rankIcon}</div>
+                        <div class="player-info">
+                            <div class="player-name">${player.name} ${player.name === 'You' ? '(You)' : ''}</div>
+                            <div class="player-level">Level ${player.level}</div>
+                        </div>
+                        <div class="player-points">${player.points} pts</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Show reward modal
+        function showRewardModal(title, points) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = 'You\'ve earned points!';
+            document.getElementById('modalPoints').textContent = `+${points} Points`;
+            document.getElementById('rewardModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('rewardModal').classList.remove('active');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notificationIcon');
+            const text = document.getElementById('notificationText');
+            
+            notification.className = `notification ${type}`;
+            icon.textContent = type === 'success' ? '✓' : '✗';
+            text.textContent = message;
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize on page load
+        window.onload = init;
+
+        // Auto-save every 30 seconds
+        setInterval(saveGameState, 30000);
+    </script>
+</body>
+    </html>r">
+                <div class="quiz-header">
+                    <div>
+                        <h2>Environmental Quiz</h2>
+                        <div class="quiz-progress">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">5</span></div>
+                    </div>
+                    <div class="quiz-timer" id="timer">00:30</div>
+                </div>
+
+                <div id="quizContent">
+                    <div class="question" id="questionText">Loading question...</div>
+                    <div class="answers" id="answersContainer">
+                        <!-- Answer options will be dynamically generated -->
+                    </div>
+                </div>
+
+                <div class="quiz-controls">
+                    <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()" style="display: none;" id="nextBtn">Next Question</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section id="activities" class="section">
+            <h2 style="color: white; margin-bottom: 1rem;">Eco Activities</h2>
+            <div class="activities-grid" id="activitiesGrid">
+                <!-- Activities will be dynamically generated -->
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboard" class="section">
+            <div class="leaderboard">
+                <h2 style="margin-bottom: 1.5rem;">Top Eco Heroes</h2>
+                <div id="leaderboardList">
+                    <!-- Leaderboard will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="rewardModal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">🎉</div>
+            <h3 class="modal-title" id="modalTitle">Congratulations!</h3>
+            <p class="modal-message" id="modalMessage">You've earned points!</p>
+            <div class="modal-points" id="modalPoints">+50 Points</div>
+            <button class="btn btn-primary" onclick="closeModal()">Awesome!</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id
+    
